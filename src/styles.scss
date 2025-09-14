@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+// REMOVA completamente o Angular Material e deixe apenas:
+// Estilos globais
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+}
+
+// Estilos para a Pokedex
+.pokedex-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+// Loading spinner global
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .pokedex-container {
+    padding: 10px;
+  }
+}

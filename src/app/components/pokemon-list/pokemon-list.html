@@ -1,0 +1,40 @@
+<div class="pokemon-list">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner">⏳</div>
+    <p>Carregando Pokémon...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="error">
+    <div class="error-icon">❌</div>
+    <p>{{ error }}</p>
+    <button (click)="loadPokemons()">Tentar Novamente</button>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!loading && !error && filteredPokemons.length === 0" class="no-results">
+    <div class="no-results-icon">🔍</div>
+    <p>Nenhum Pokémon encontrado</p>
+  </div>
+
+  <!-- Pokemon Grid -->
+  <div *ngIf="!loading && !error" class="pokemon-grid">
+    <div
+      *ngFor="let pokemon of filteredPokemons"
+      class="pokemon-card"
+      (click)="navigateToPokemon(pokemon.name)"
+    >
+      <img
+        [src]="getPokemonImage(pokemon)"
+        [alt]="pokemon.name"
+        class="pokemon-image"
+        loading="lazy"
+      >
+      <div class="card-content">
+        <h3>#{{ getPokemonId(pokemon) }}</h3>
+        <h2>{{ pokemon.name }}</h2>
+      </div>
+    </div>
+  </div>
+</div>

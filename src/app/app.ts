@@ -1,11 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.html',
-  standalone: false,
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `
+    <h1>Hi trainers </h1>
+    <nav>
+      <a routerLink="/">Home</a> |
+      <a routerLink="/about">About</a>
+    </nav>
+    <router-outlet></router-outlet>
+  `
 })
-export class App {
-  protected readonly title = signal('pokedex--ultra');
-}
+export class AppComponent {}
